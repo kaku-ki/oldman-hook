@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.oldman.xposed">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
+        
+        <!-- Xposed模块标识 -->
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <!-- Xposed模块描述 -->
+        <meta-data
+            android:name="xposeddescription"
+            android:value="Hook VipState类，修改VIP状态" />
+        <!-- Xposed最低版本 -->
+        <meta-data
+            android:name="xposedminversion"
+            android:value="53" />
+            
+    </application>
+
+</manifest>
