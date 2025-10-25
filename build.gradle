@@ -1,44 +1,22 @@
-apply plugin: 'com.android.application'
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
 
-android {
-    compileSdkVersion 30
-    buildToolsVersion "30.0.3"
-
-    defaultConfig {
-        applicationId "com.oldman.xposed"
-        minSdkVersion 21
-        targetSdkVersion 30
-        versionCode 1
-        versionName "1.0"
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
     }
-
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-        }
-    }
-
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.4.2'
     }
 }
 
-dependencies {
-    // Xposed框架API
-    compileOnly 'de.robv.android.xposed:api:82'
-    implementation 'de.robv.android.xposed:api:82:sources'
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
 }
 
-// 确保APK不进行压缩，因为Xposed框架需要读取xposed_init文件
-android.applicationVariants.all { variant ->
-    variant.outputs.each { output ->
-        output.processResources.doFirst {
-            output.processResources.manifestFile = new File(
-                output.processResources.manifestFile.parentFile,
-                "AndroidManifest.xml"
-            )
-        }
-    }
+task clean(type: Delete) {
+    delete rootProject.buildDir
 }
